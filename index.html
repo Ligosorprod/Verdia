@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verdia – Créez votre propre intelligence artificielle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6faf6;--surface:#ffffff;--text:#10261a;--muted:#4d6657;--line:#d4e4d8;
+  --green:#12a150;--green-d:#0b6e36;--green-l:#dff5e6;--on-green:#ffffff;--hero:#0c3b22;--hero-t:#eafaf0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08140d;--surface:#0f2218;--text:#e6f5ec;--muted:#9bb8a6;--line:#1e3a2a;
+  --green:#34d27b;--green-d:#7be8aa;--green-l:#12301f;--on-green:#04170c;--hero:#0a2315;--hero-t:#eafaf0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08140d;--surface:#0f2218;--text:#e6f5ec;--muted:#9bb8a6;--line:#1e3a2a;--green:#34d27b;--green-d:#7be8aa;--green-l:#12301f;--on-green:#04170c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:800 24px 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:var(--green);display:inline-block}
+.links{display:flex;gap:26px;font-weight:500;color:var(--muted)}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);font-weight:600;padding:12px 22px;border-radius:10px;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--green-d);outline-offset:3px}
+.hero{padding:64px 0 72px;background:var(--hero);color:var(--hero-t)}
+:root[data-theme="dark"] .hero{background:#0a2315}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:19px;color:#b9d9c6;max-width:30em;margin:20px 0 28px}
+.hero .btn{background:#4be08a;color:#04170c}
+.hero .btn.alt{background:transparent;color:var(--hero-t);border-color:#2f6a4a}
+.chat{background:#f6faf6;color:#10261a;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.chat b{display:block;font-size:14px;margin-bottom:12px;color:#0b6e36}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;margin:8px 0;font-size:15px;line-height:1.45}
+.m.u{background:#dff5e6;margin-left:auto;border-bottom-right-radius:4px}
+.m.a{background:#fff;border:1px solid #d4e4d8;border-bottom-left-radius:4px}
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.5vw,44px);font-weight:700;letter-spacing:-.015em;max-width:16em}
+.lead{color:var(--muted);max-width:36em;margin:14px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.dot{width:34px;height:34px;border-radius:9px;background:var(--green-l);margin-bottom:16px;display:grid;place-items:center;color:var(--green-d);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--green)}
+.step{padding:22px 24px 0 0}
+.step span{font:800 15px 'Bricolage Grotesque',sans-serif;color:var(--green-d)}
+.step h3{font-size:22px;margin:6px 0}
+.step p{margin:0;color:var(--muted)}
+.price .card.hl{border:2px solid var(--green)}
+.price .big{font:800 40px 'Bricolage Grotesque',sans-serif;margin:8px 0 14px}
+.price ul{list-style:none;padding:0;margin:0 0 20px;color:var(--muted)}
+.price li{padding:5px 0 5px 24px;position:relative}
+.price li::before{content:"✓";position:absolute;left:0;color:var(--green-d);font-weight:700}
+.cta{background:var(--green-l);border-radius:20px;padding:48px 28px;text-align:center}
+.cta h2{margin:0 auto 12px}
+.cta p{color:var(--muted);margin:0 auto 24px;max-width:32em}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){
+  .links{display:none}
+  .hero .wrap,.grid,.steps{grid-template-columns:1fr}
+  .hero{padding:44px 0 52px}section{padding:52px 0}
+  .step{padding:18px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.navr{display:flex;align-items:center;gap:18px}.login{font-weight:600}
+.auth{min-height:calc(100dvh - 62px);display:grid;place-items:center;padding:32px 20px}
+.box{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+.box h1{font-size:30px;margin-bottom:6px}.box p{color:var(--muted);margin:0 0 22px;font-size:16px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+input:focus,textarea:focus{outline:3px solid var(--green);outline-offset:1px}
+.box .btn{width:100%;margin-top:22px;font-size:17px}.box .sw{text-align:center;margin-top:18px;font-size:15px;color:var(--muted)}.box .sw a{color:var(--green-d);font-weight:600}
+.chatv{display:flex;flex-direction:column;height:calc(100dvh - 62px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.msgs{flex:1;overflow-y:auto;padding:24px 0}
+.msgs .wrap{max-width:760px}
+.bub{max-width:88%;padding:12px 16px;border-radius:16px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.u{background:var(--green);color:var(--on-green);margin-left:auto;border-bottom-right-radius:4px}
+.bub.a{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.empty{text-align:center;padding:48px 0 12px}.empty h2{font-size:32px;margin:0 auto 10px}.empty p{color:var(--muted)}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.sugs button{font:inherit;font-size:15px;background:var(--green-l);color:var(--green-d);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.bar{border-top:1px solid var(--line);padding:12px 0;background:var(--bg)}
+.bar .wrap{max-width:760px;display:flex;gap:10px;align-items:flex-end}
+.bar textarea{resize:none;max-height:140px}.bar .btn{padding:12px 18px}
+.bar .btn:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#accueil"><i></i>Verdia</a>
+  <div class="links"><a href="#fonctions">Fonctionnalités</a><a href="#methode">Comment ça marche</a><a href="#tarifs">Tarifs</a></div>
+  <span class="navr"><a class="login" href="#connexion">Se connecter</a><a class="btn" href="#chat">Commencer</a></span>
+</nav></div></header>
+
+<div id="view-home"><main id="haut">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Votre propre intelligence artificielle, prête en quelques minutes.</h1>
+    <p>Verdia vous permet de concevoir des agents IA qui répondent à vos clients, automatisent vos tâches et connaissent votre entreprise sur le bout des doigts.</p>
+    <a class="btn" href="#chat">Créer mon agent gratuitement</a>
+    <a class="btn alt" href="#methode">Voir comment ça marche</a>
+  </div>
+  <div class="chat" aria-label="Exemple de conversation">
+    <b>Agent Verdia · en ligne</b>
+    <div class="m u">Bonjour, vous livrez en Belgique ?</div>
+    <div class="m a">Oui ! La livraison en Belgique prend 3 à 5 jours ouvrés. Souhaitez-vous suivre une commande ?</div>
+    <div class="m u">Oui, la commande 4821.</div>
+    <div class="m a">Elle est partie ce matin et arrive jeudi. Je vous envoie le lien de suivi.</div>
+  </div>
+</div></div>
+
+<section id="fonctions"><div class="wrap">
+  <h2>Tout ce qu’il faut pour un agent vraiment utile</h2>
+  <p class="lead">Pas besoin d’être développeur. Construisez, testez et déployez au même endroit.</p>
+  <div class="grid">
+    <div class="card"><div class="dot">1</div><h3>Base de connaissances</h3><p>Importez vos pages web, PDF et documents. L’agent répond uniquement à partir de vos contenus.</p></div>
+    <div class="card"><div class="dot">2</div><h3>Éditeur visuel</h3><p>Dessinez les parcours de conversation par glisser-déposer, sans écrire une ligne de code.</p></div>
+    <div class="card"><div class="dot">3</div><h3>Connexions</h3><p>Reliez votre CRM, votre agenda, votre boutique et vos outils internes pour agir à la place de l’équipe.</p></div>
+    <div class="card"><div class="dot">4</div><h3>Tous les canaux</h3><p>Site web, WhatsApp, Messenger, Slack ou e-mail : un seul agent, partout où sont vos clients.</p></div>
+    <div class="card"><div class="dot">5</div><h3>Transfert humain</h3><p>Quand la question dépasse l’IA, la conversation passe à un membre de l’équipe avec tout l’historique.</p></div>
+    <div class="card"><div class="dot">6</div><h3>Suivi et analyses</h3><p>Mesurez les questions fréquentes, le taux de résolution et la satisfaction pour améliorer en continu.</p></div>
+  </div>
+</div></section>
+
+<section id="methode" style="background:var(--surface)"><div class="wrap">
+  <h2>De l’idée à l’agent en ligne en trois étapes</h2>
+  <p class="lead">La plupart des équipes publient leur premier agent le jour même.</p>
+  <div class="steps">
+    <div class="step"><span>Étape 1</span><h3>Nourrissez-le</h3><p>Ajoutez vos documents et le ton de votre marque.</p></div>
+    <div class="step"><span>Étape 2</span><h3>Testez-le</h3><p>Discutez avec lui, corrigez ses réponses et définissez ses limites.</p></div>
+    <div class="step"><span>Étape 3</span><h3>Publiez-le</h3><p>Copiez une ligne de code ou activez un canal en un clic.</p></div>
+  </div>
+</div></section>
+
+<section id="tarifs" class="price"><div class="wrap">
+  <h2>Des tarifs qui grandissent avec vous</h2>
+  <p class="lead">Commencez gratuitement, passez à l’offre supérieure quand votre agent décolle.</p>
+  <div class="grid">
+    <div class="card"><h3>Gratuit</h3><div class="big">0 €</div><ul><li>1 agent</li><li>200 messages par mois</li><li>Canal site web</li></ul><a class="btn alt" href="#chat">Démarrer</a></div>
+    <div class="card hl"><h3>Pro</h3><div class="big">49 €<small style="font-size:16px;font-weight:500"> /mois</small></div><ul><li>5 agents</li><li>10 000 messages par mois</li><li>Tous les canaux</li><li>Transfert humain</li></ul><a class="btn" href="#chat">Essayer Pro</a></div>
+    <div class="card"><h3>Entreprise</h3><div class="big">Sur devis</div><ul><li>Agents illimités</li><li>Sécurité et SSO</li><li>Accompagnement dédié</li></ul><a class="btn alt" href="#chat">Nous contacter</a></div>
+  </div>
+</div></section>
+
+<section id="essai"><div class="wrap"><div class="cta">
+  <h2>Prêt à lancer votre agent ?</h2>
+  <p>Créez un compte gratuit et mettez votre première intelligence artificielle en ligne aujourd’hui.</p>
+  <a class="btn" href="#connexion">Créer mon compte</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Verdia. Tous droits réservés.</span><span>Confidentialité · Conditions · Contact</span></div></footer></div>
+
+<div id="view-login" hidden><div class="auth"><div class="box">
+  <h1 id="ttl">Connexion</h1><p id="sub">Content de vous revoir. Accédez à vos agents.</p>
+  <label for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+  <button class="btn" id="go">Se connecter</button>
+  <div class="sw" id="sw">Pas encore de compte ? <a href="#connexion" id="tg">Créer un compte</a></div>
+</div></div></div>
+
+<div id="view-chat" hidden><div class="chatv">
+  <div class="msgs" id="msgs"><div class="wrap" id="list">
+    <div class="empty" id="empty"><h2>Comment puis-je vous aider ?</h2><p>Posez une question à votre IA, en français.</p>
+    <div class="sugs"><button>Rédige un e-mail professionnel</button><button>Explique-moi l’IA simplement</button><button>Donne-moi 5 idées de projets</button></div></div>
+  </div></div>
+  <div class="bar"><div class="wrap">
+    <textarea id="inp" rows="1" placeholder="Écrivez votre message…" aria-label="Votre message"></textarea>
+    <button class="btn" id="send">Envoyer</button>
+  </div></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var home=$('view-home'),login=$('view-login'),chat=$('view-chat');
+function route(){
+  var h=location.hash.slice(1);
+  home.hidden=login.hidden=chat.hidden=true;
+  if(h==='connexion'){login.hidden=false;window.scrollTo(0,0)}
+  else if(h==='chat'){chat.hidden=false;window.scrollTo(0,0);setTimeout(function(){$('inp').focus()},50)}
+  else{home.hidden=false;var el=h&&$(h);if(el)el.scrollIntoView();else window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',route);route();
+
+var signup=false;
+$('tg').addEventListener('click',function(e){e.preventDefault();signup=!signup;
+  $('ttl').textContent=signup?'Créer un compte':'Connexion';
+  $('sub').textContent=signup?'Gratuit, sans carte bancaire.':'Content de vous revoir. Accédez à vos agents.';
+  $('go').textContent=signup?'Créer mon compte':'Se connecter';
+  $('sw').firstChild.textContent=signup?'Déjà un compte ? ':'Pas encore de compte ? ';
+  this.textContent=signup?'Se connecter':'Créer un compte';});
+$('go').addEventListener('click',function(){location.hash='chat'});
+[$('em'),$('pw')].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter')location.hash='chat'})});
+
+var history=[],busy=false,sampleP=null;
+var SYS="Tu es Verdia, un assistant d’intelligence artificielle utile, clair et chaleureux. Réponds toujours en français, de façon concise et structurée.";
+function add(cls,t){var d=document.createElement('div');d.className='bub '+cls;d.textContent=t;$('list').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d}
+async function send(text){
+  text=(text||'').trim();if(!text||busy)return;
+  busy=true;$('send').disabled=true;$('empty').style.display='none';
+  add('u',text);history.push({role:'user',content:text});$('inp').value='';$('inp').style.height='auto';
+  var out=add('a','…');
+  try{
+    if(!sampleP)sampleP=claude.use('sample');
+    var sample=await sampleP;
+    if(!sample)throw {code:'unavailable'};
+    var msgs=history.map(function(m,i){return i===0?{role:m.role,content:SYS+'\n\nMessage de l’utilisateur : '+m.content}:m});
+    var r=await sample(msgs,{cache:false,onText:function(o){out.textContent=o.text;$('msgs').scrollTop=$('msgs').scrollHeight}});
+    out.textContent=r.text;history.push({role:'assistant',content:r.text});
+  }catch(e){
+    history.pop();
+    out.textContent=(e&&e.code==='not_granted')?'Accès refusé. Autorisez la page à interroger l’IA puis réessayez.':(e&&e.code==='rate_limited')?'Trop de messages d’affilée. Patientez un instant.':'L’IA est indisponible pour le moment. Réessayez.';
+  }
+  busy=false;$('send').disabled=false;$('inp').focus();
+}
+$('send').addEventListener('click',function(){send($('inp').value)});
+$('inp').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('inp').value)}});
+$('inp').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,140)+'px'});
+document.querySelectorAll('.sugs button').forEach(function(b){b.addEventListener('click',function(){send(b.textContent)})});
+})();
+</script>
+</body>
+</html>
