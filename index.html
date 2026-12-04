@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yako – Votre IA et secrétaire digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f3f8ff;--mint:#e9f7ef;--peach:#fff2e3;--text:#1d2b3a;--muted:#5c6b7a;--line:#e1eaf3;--green:#34b27b;--gd:#1f7a50;--or:#ff8a1f;--od:#b85a00;--blue:#2b7fd1;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Poppins,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:40}
+h1,h2,h3{margin:0;line-height:1.12}a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.logo svg{width:30px;height:30px}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--text)}
+.nr{display:flex;align-items:center;gap:16px;font-size:14px}.nr a.lo{color:var(--muted);cursor:pointer}
+.btn{display:inline-block;background:var(--or);color:#2a1500;font:600 15px Poppins,sans-serif;padding:13px 28px;border-radius:10px;border:0;cursor:pointer}
+.btn:hover{background:#ff9a3c}.btn.sm{padding:9px 20px;font-size:14px}
+.btn.g{background:#fff;color:var(--text);border:1.5px solid var(--line)}.btn.g:hover{background:var(--soft)}
+.btn:disabled{opacity:.5;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:88px 0 100px;background:radial-gradient(50% 70% at 90% 5%,#d3e8ff,transparent 70%),radial-gradient(45% 60% at 3% 95%,#ffe3c4,transparent 70%),radial-gradient(40% 50% at 55% 105%,#d8f3e5,transparent 70%),#fff}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--od);background:var(--peach);padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.hero h1{font-size:clamp(64px,17vw,170px);font-weight:800;letter-spacing:-.03em;color:var(--or);background:linear-gradient(90deg,#ff8a1f,#34b27b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;padding-bottom:6px}
+.hero p{max-width:36em;font-size:clamp(17px,2.2vw,20px);color:var(--muted);margin:22px 0 30px}
+.hero small{display:block;margin-top:14px;color:var(--muted);font-size:14px}
+.flag{display:flex;height:5px}.flag i{flex:1}
+section{padding:76px 0}.alt{background:var(--soft)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel{background:var(--mint);padding:46px 38px}.panel small{color:var(--gd);font-weight:500;font-size:13px}
+.panel h2{font-size:clamp(28px,4vw,40px);margin:12px 0 16px;font-weight:600}.panel p{color:var(--muted);margin:0 0 12px}
+.show{background:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}.show h3{font-size:21px;margin-bottom:12px;font-weight:600}
+h2.t{font-size:clamp(28px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;max-width:15em}
+.lead{color:var(--muted);max-width:38em;margin:14px 0 38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:8px}.card p{margin:0;color:var(--muted);font-size:15px}
+.num{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;margin-bottom:16px;background:var(--peach);color:var(--od)}
+.card:nth-child(3n+2) .num{background:var(--mint);color:var(--gd)}.card:nth-child(3n) .num{background:#e3f0ff;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chips span{background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:99px;font-size:14px;font-weight:500}
+.cta{background:linear-gradient(120deg,var(--peach),var(--mint) 55%,#e3f0ff);border-radius:18px;padding:54px 26px;text-align:center}
+.cta h2{font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:10px}.cta p{color:var(--muted);max-width:32em;margin:0 auto 24px}
+footer{background:var(--soft);color:var(--muted);padding:28px 0;font-size:14px;border-top:1px solid var(--line)}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:10px;border-bottom:1px solid var(--line)}
+.sc{overflow-x:auto}.st{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;border:0;font-family:inherit;cursor:pointer}
+.s0{background:var(--peach);color:var(--od)}.s1{background:var(--mint);color:var(--gd)}.s2{background:#e8eef5;color:var(--muted)}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+.auth{min-height:calc(100dvh - 64px);display:grid;place-items:center;padding:30px 18px;background:linear-gradient(160deg,var(--soft),#fff 50%,var(--peach))}
+.box{width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 12px 40px rgba(43,127,209,.08)}
+.box.wide{max-width:760px}
+.box h1{font-size:27px;font-weight:600;margin-bottom:6px}.box>p{color:var(--muted);margin:0 0 18px;font-size:15px}
+label{display:block;font-weight:500;font-size:13px;margin:13px 0 5px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;color:var(--text);background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px}
+input.bad,select.bad{border-color:#e5484d;background:#fff6f6}
+.box>.btn,.box .sub .btn{width:100%;margin-top:20px}.sw{text-align:center;margin-top:16px;font-size:14px;color:var(--muted)}.sw a{color:var(--blue);font-weight:600}
+.err{color:#c62a2f;font-size:14px;margin-top:12px;min-height:1px}
+.fs{margin-top:22px;padding-top:6px;border-top:1px solid var(--line)}.fs h3{font-size:16px;font-weight:600;margin:14px 0 2px;color:var(--gd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}
+.ck{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.ck label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;font-weight:400;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:7px 13px;cursor:pointer}.ck input{width:auto;accent-color:var(--or)}
+textarea{resize:vertical;min-height:84px}
+.tabs{background:#fff;border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:6px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:14px 16px;font:500 15px Poppins,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--text);border-color:var(--or)}
+#v-app{display:flex;flex-direction:column;height:calc(100dvh - 65px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--soft)}
+.pane{flex:1;min-height:0;overflow:auto;padding:24px 0 40px}.pane h2{font-size:25px;font-weight:600;margin-bottom:4px}.pane .sb{color:var(--muted);margin:0 0 16px;font-size:15px}
+#p-chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.trial{background:var(--peach);color:var(--od);font-size:14px;padding:9px 0;border-bottom:1px solid #ffdcb5}.trial .wrap{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;align-items:center}.trial a{font-weight:600;text-decoration:underline}
+.msgs{flex:1;overflow-y:auto;padding:20px 0}.msgs .wrap{max-width:760px}
+.bub{max-width:88%;padding:11px 16px;border-radius:16px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.bub.u{background:var(--or);color:#2a1500;margin-left:auto;border-bottom-right-radius:4px}.bub.a{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.sugs button{font:inherit;font-size:13px;background:#fff;color:var(--blue);border:1px solid #cfe2f7;border-radius:99px;padding:7px 14px;cursor:pointer}
+.bar{border-top:1px solid var(--line);padding:12px 0;background:#fff}.bar .wrap{max-width:760px;display:flex;gap:10px;align-items:flex-end}.bar textarea{resize:none;min-height:0;max-height:130px}
+.frm{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;align-items:end}
+.frm label{margin:0 0 4px;font-size:12px}.frm .btn{width:100%;padding:11px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;color:var(--muted)}.kpi b{display:block;font-size:20px;color:var(--text)}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px}
+.rem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--or);border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:15px}.rem small{color:var(--muted);display:block}
+.rf{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.rf input{flex:1;min-width:180px}.rf .d{flex:0 0 170px;min-width:150px}
+.gate{position:fixed;inset:0;z-index:60;background:rgba(243,248,255,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.gate .box{text-align:center;max-width:420px}.gate .box h2{font-size:26px;font-weight:600;margin-bottom:8px}.gate p{color:var(--muted);margin:0 0 6px}
+.gate .btn{width:100%;margin-top:14px}
+@media(max-width:860px){.links{display:none}.split,.grid{grid-template-columns:1fr}.panel{padding:34px 24px}.hero{padding:56px 0 68px}section{padding:52px 0}.frm{grid-template-columns:1fr 1fr}.frm .btn{grid-column:1/-1}.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.adm{background:var(--mint);color:var(--gd);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.tabs .wrap{gap:4px;padding-top:8px;padding-bottom:8px}
+.tab{border:0!important;border-radius:99px;padding:8px 18px;font-size:14px}
+.tab[aria-selected=true]{background:var(--peach);color:var(--od)}.tab:hover{background:var(--soft)}
+#p-chat{background:radial-gradient(60% 50% at 85% 0%,#dcecff,transparent 70%),radial-gradient(50% 45% at 0% 100%,#ffe9d0,transparent 70%),#fff}
+.ctool .wrap{max-width:780px;display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:4px}
+.st2{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.st2 .on{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #d8f3e5}
+#welcome{text-align:center;padding:24px 0 8px}
+.orb{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,#ff8a1f,#ffc46b,#34b27b,#4a9de0,#ff8a1f);box-shadow:0 14px 34px rgba(255,138,31,.28)}.orb svg{width:36px;height:36px}
+#welcome h2{font-size:clamp(26px,5vw,36px);font-weight:700}#welcome>p{color:var(--muted);margin:6px 0 20px}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stt div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:12px;color:var(--muted)}.stt b{display:block;font-size:17px;color:var(--text);font-weight:700}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left}
+.sg button{font:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:transform .15s,box-shadow .15s;text-align:left;color:var(--text)}
+.sg button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,127,209,.12);border-color:#cfe2f7}
+.sg .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--peach)}
+.sg button:nth-child(3n+2) .ic{background:var(--mint)}.sg button:nth-child(3n) .ic{background:#e3f0ff}
+.sg b{font-size:14px;font-weight:600}.sg span.d{font-size:12px;color:var(--muted);line-height:1.4}
+.row{display:flex;gap:10px;margin:14px 0;align-items:flex-start}.row.u{justify-content:flex-end}
+.av{flex:0 0 32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}.av svg{width:20px;height:20px}
+.row .bub{margin:0;max-width:min(86%,620px);padding:12px 16px;line-height:1.55;border-radius:18px}
+.row .bub.a{background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(43,127,209,.06);border-top-left-radius:6px}
+.row .bub.u{background:linear-gradient(135deg,#ff9a3c,#ffb866);color:#2a1500;border-top-right-radius:6px;margin-left:0}
+.bub .li{display:block;padding-left:16px;position:relative}.bub .li::before{content:"•";position:absolute;left:3px;color:var(--or);font-weight:700}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#b9c7d6;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none}.sg button{transition:none}}
+.comp{padding:8px 0 14px}.comp .wrap{max-width:780px;display:block}
+.cbx{display:flex;gap:8px;align-items:flex-end;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:8px 8px 8px 18px;box-shadow:0 8px 30px rgba(43,127,209,.10)}.cbx:focus-within{border-color:var(--or)}
+.cbx textarea{border:0;outline:0!important;padding:9px 0;min-height:0;max-height:130px;resize:none;background:transparent}
+.sn{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--or);color:#2a1500;cursor:pointer;display:grid;place-items:center}.sn:disabled{opacity:.5}
+.comp small{display:block;text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.ch{display:flex;gap:14px;align-items:stretch;height:150px}.cm{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars{flex:1;display:flex;gap:4px;align-items:flex-end;width:100%;justify-content:center}.bars i{display:block;width:min(24px,40%);border-radius:6px 6px 0 0;min-height:2px}.cm small{font-size:12px;color:var(--muted)}
+.lg{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--muted);margin-top:10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.cf{grid-template-columns:1fr 1fr 2fr 1.3fr 1.2fr 1.3fr auto}
+.pos{color:var(--gd);font-weight:600;white-space:nowrap}.neg{color:var(--od);font-weight:600;white-space:nowrap}
+@media(max-width:860px){.sg{grid-template-columns:1fr 1fr}.cf{grid-template-columns:1fr 1fr}.cf .btn{grid-column:1/-1}}
+
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:18px 0 4px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.cd{display:flex;gap:8px;margin-top:8px}.cd input{text-transform:uppercase;letter-spacing:.04em}.gate .cd .btn{width:auto;margin:0;white-space:nowrap}
+.gate .err{margin-top:8px}.gate .btn.g.sm{width:100%}
+.af{grid-template-columns:1fr 1fr 2fr auto}
+.codebig{background:var(--peach);border:1.5px dashed #ffbf80;border-radius:14px;padding:18px;margin-bottom:18px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.codebig small{color:var(--od);font-weight:600}.codebig b{font:700 clamp(18px,4.6vw,28px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;word-break:break-all;user-select:all}
+.codebig span{color:var(--muted);font-size:14px}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:nowrap}
+@media(max-width:860px){.af{grid-template-columns:1fr 1fr}.af .btn{grid-column:1/-1}}
+
+.mc{flex:0 0 42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;display:grid;place-items:center;position:relative}
+.mc:hover{background:var(--soft)}.mc.lk{color:var(--muted)}.mc.lk::after{content:"🔒";position:absolute;right:-4px;top:-6px;font-size:12px}
+.mc.on{background:#ffe3c2;border-color:var(--or);animation:pl 1.2s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(255,138,31,.45)}50%{box-shadow:0 0 0 8px rgba(255,138,31,0)}}
+@media(prefers-reduced-motion:reduce){.mc.on{animation:none}}
+.vst{text-align:center;color:var(--od);font-size:13px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff8a1f"/><path d="M9 10l7 8 7-8M16 18v6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Yako</a>
+<div class="links"><a href="#accueil">Accueil</a><a href="#fonctions">Fonctionnalités</a><a href="#contact">Contact</a></div>
+<div class="nr"><span class="adm" id="adm" hidden>Administrateur</span><a class="lo" id="lo" hidden>Se déconnecter</a><a class="btn sm" href="#espace" id="su">Essayer</a></div>
+</nav></div></header>
+
+<div id="v-home">
+<div class="hero" id="accueil"><div class="wrap">
+<div class="tag">Votre intelligence artificielle et secrétaire digital</div><br>
+<h1>YAKO</h1>
+<p>Une vraie IA qui répond à tout, rédige, calcule et analyse, et qui gère aussi votre quotidien professionnel : réservations, rendez-vous et rappels.</p>
+<a class="btn" href="#espace">Essayer</a><small>2 questions gratuites, sans inscription.</small>
+</div></div>
+<div class="flag" aria-hidden="true"><i style="background:#ff8a1f"></i><i style="background:#fff"></i><i style="background:#34b27b"></i></div>
+
+<section class="alt" id="pourquoi"><div class="wrap"><div class="split">
+<div class="panel"><small>Pensé pour les professionnels d’Abidjan et d’ailleurs</small><h2>Plus qu’un chatbot, un vrai assistant</h2>
+<p>Posez une question, demandez un texte, un calcul ou un plan d’action : Yako répond comme une IA complète.</p><p>Et quand vous en avez besoin, il devient votre secrétaire : il connaît vos réservations, prépare vos messages et vous rappelle l’essentiel.</p></div>
+<div class="show"><h3>Réservations du jour</h3><div class="sc"><table>
+<tr><th>Client</th><th>Véhicule</th><th>Statut</th></tr>
+<tr><td>Kouassi A.</td><td>Toyota Corolla</td><td><span class="st s1">Confirmé</span></td></tr>
+<tr><td>Traoré M.</td><td>Kia Picanto</td><td><span class="st s0">En attente</span></td></tr>
+<tr><td>Yao E.</td><td>Hyundai Tucson</td><td><span class="st s1">Confirmé</span></td></tr></table></div></div>
+</div></div></section>
+
+<section id="fonctions"><div class="wrap">
+<h2 class="t">Une IA complète, pensée pour le travail</h2>
+<p class="lead">Elle répond à toutes vos questions et va plus loin : elle s’adapte à votre métier et à votre façon de travailler.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Une IA qui sait tout faire</h3><p>Rédaction, calculs, traduction, analyse, explications : posez n’importe quelle question, jour et nuit.</p></div>
+<div class="card"><div class="num">2</div><h3>Tableau de réservations</h3><p>Chaque réservation est classée : client, téléphone, véhicule, date, statut et montant en FCFA.</p></div>
+<div class="card"><div class="num">3</div><h3>Rappels intelligents</h3><p>Rendez-vous du lendemain, retours de véhicule, paiements en attente : rien ne passe à la trappe.</p></div>
+<div class="card"><div class="num">4</div><h3>Résumé de la journée</h3><p>Chaque matin, le propriétaire sait qui arrive, qui doit payer et ce qui reste à faire.</p></div>
+<div class="card"><div class="num">5</div><h3>Tâches avancées</h3><p>Devis, comptes rendus, plans d’action, messages aux clients : Yako va bien plus loin qu’un simple chatbot.</p></div>
+<div class="card"><div class="num">6</div><h3>Paiements Mobile Money</h3><p>Suivez les acomptes et soldes réglés par Orange Money, MTN MoMo ou Wave.</p></div>
+</div>
+<div class="chips"><span>Location de véhicules</span><span>Garages</span><span>Cabinets et cliniques</span><span>Salons de coiffure</span><span>Restaurants et hôtels</span></div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap"><div class="cta"><h2>Prêt à essayer Yako ?</h2><p>Posez votre première question et voyez ce qu’il peut faire pour vous.</p><a class="btn" href="#espace">Essayer</a></div></div></section>
+<footer><div class="wrap"><span>© 2026 Yako · Abidjan, Côte d’Ivoire</span><span>Confidentialité · Conditions · Contact</span></div></footer>
+</div>
+
+<div id="v-login" hidden><div class="auth"><div class="box">
+<h1>Connexion</h1><p>Heureux de vous revoir. Accédez à votre espace.</p>
+<label for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="email" placeholder="vous@exemple.ci">
+<label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+<div class="err" id="lerr"></div>
+<button class="btn" id="go">Se connecter</button>
+<div class="sw">Pas encore de compte ? <a href="#inscription">Créer un compte</a></div>
+</div></div></div>
+
+<div id="v-signup" hidden><div class="auth"><div class="box wide">
+<h1>Créer votre compte</h1><p>Quelques informations sur vous et votre activité, pour que Yako soit configuré exactement selon votre travail.</p>
+<div class="fs" style="border:0;margin-top:0"><h3>Vous</h3><div class="g2">
+<div><label for="s_pr">Prénom *</label><input id="s_pr" autocomplete="given-name"></div>
+<div><label for="s_nom">Nom *</label><input id="s_nom" autocomplete="family-name"></div>
+<div><label for="s_tel">Téléphone (WhatsApp) *</label><input id="s_tel" type="tel" placeholder="07 00 00 00 00"></div>
+<div><label for="s_ville">Ville ou commune où vous vivez</label><input id="s_ville" placeholder="Ex. : Cocody, Abidjan"></div>
+<div><label for="s_em">Adresse e-mail *</label><input id="s_em" type="email" autocomplete="email"></div>
+<div><label for="s_pw">Mot de passe * (6 caractères minimum)</label><input id="s_pw" type="password" autocomplete="new-password"></div>
+</div></div>
+<div class="fs"><h3>Votre activité</h3><div class="g2">
+<div><label for="s_ent">Nom de l’entreprise ou de l’activité *</label><input id="s_ent"></div>
+<div><label for="s_dom">Domaine d’activité *</label><select id="s_dom"><option value="">Choisir…</option><option>Location de véhicules</option><option>Garage et mécanique</option><option>Santé (cabinet, clinique, pharmacie)</option><option>Beauté et coiffure</option><option>Restaurant et hôtellerie</option><option>Commerce</option><option>Transport et logistique</option><option>Immobilier</option><option>Éducation et formation</option><option>Services et conseil</option><option>Autre</option></select></div>
+<div class="full"><label for="s_lieu">Où travaillez-vous ? (adresse, quartier, ville) *</label><input id="s_lieu" placeholder="Ex. : Marcory Zone 4, Abidjan"></div>
+<div><label for="s_poste">Votre poste</label><select id="s_poste"><option>Propriétaire</option><option>Gérant</option><option>Employé ou assistant</option><option>Indépendant</option></select></div>
+<div><label for="s_eff">Nombre de personnes dans l’équipe</label><select id="s_eff"><option>Je travaille seul(e)</option><option>2 à 5</option><option>6 à 20</option><option>Plus de 20</option></select></div>
+<div><label for="s_ans">Depuis combien d’années ?</label><input id="s_ans" placeholder="Ex. : 3 ans"></div>
+<div><label for="s_cl">Nombre de clients par semaine (environ)</label><input id="s_cl" type="number" min="0" placeholder="Ex. : 25"></div>
+<div class="full"><label for="s_hor">Jours et horaires d’ouverture</label><input id="s_hor" placeholder="Ex. : Lundi à samedi, 8h – 18h"></div>
+</div></div>
+<div class="fs"><h3>Vos besoins</h3>
+<label>Comment vos clients vous contactent-ils ?</label><div class="ck" id="canaux"><label><input type="checkbox" value="WhatsApp">WhatsApp</label><label><input type="checkbox" value="Appels">Appels</label><label><input type="checkbox" value="Facebook ou Instagram">Facebook / Instagram</label><label><input type="checkbox" value="Site web">Site web</label><label><input type="checkbox" value="Sur place">Sur place</label></div>
+<label>Que voulez-vous confier à Yako ?</label><div class="ck" id="taches"><label><input type="checkbox" value="Réservations">Réservations</label><label><input type="checkbox" value="Rappels de rendez-vous">Rappels</label><label><input type="checkbox" value="Réponses aux clients">Réponses aux clients</label><label><input type="checkbox" value="Suivi des paiements">Paiements</label><label><input type="checkbox" value="Devis et factures">Devis et factures</label><label><input type="checkbox" value="Comptes rendus">Comptes rendus</label><label><input type="checkbox" value="Rédaction de messages">Messages</label></div>
+<label for="s_desc">Décrivez votre activité et vos plus grandes difficultés au quotidien</label><textarea id="s_desc" placeholder="Ex. : Je loue 8 véhicules et je perds du temps à répondre aux appels et à noter les réservations…"></textarea></div>
+<div class="err" id="serr"></div>
+<div class="sub"><button class="btn" id="reg">Créer mon compte</button></div>
+<div class="sw">Déjà un compte ? <a href="#connexion">Se connecter</a></div>
+</div></div></div>
+
+<div id="v-app" hidden>
+<div class="tabs" id="tabs"><div class="wrap" role="tablist">
+<button class="tab" role="tab" data-t="chat" aria-selected="true">Assistant</button>
+<button class="tab" role="tab" data-t="res" aria-selected="false">Réservations</button>
+<button class="tab" role="tab" data-t="cpt" aria-selected="false">Comptabilité</button><button class="tab" role="tab" data-t="rem" aria-selected="false">Rappels</button><button class="tab" role="tab" data-t="adm" aria-selected="false" hidden>Administration</button>
+</div></div>
+<div id="p-chat" class="pane">
+<div class="trial" id="trial"><div class="wrap"><span>Essai gratuit : <b id="left">2</b> question(s) restante(s) <span id="gexp"></span></span><a href="#espace" id="hascode" role="button">J’ai un code</a><a href="#inscription">Créer un compte</a><a href="#connexion">Se connecter</a></div></div>
+<div class="ctool"><div class="wrap"><span class="st2"><i class="on"></i>Assistant Yako</span><span style="display:flex;gap:8px"><button class="btn g sm" id="spk" hidden>🔊 Voix activée</button><button class="btn g sm" id="newc">Nouvelle conversation</button></span></div></div>
+<div class="msgs" id="msgs"><div class="wrap" id="list"><div id="welcome"></div></div></div>
+<div class="comp"><div class="wrap"><div class="cbx"><textarea id="inp" rows="1" placeholder="Écrivez votre message à Yako…" aria-label="Votre message"></textarea><button id="mic" class="mc" type="button" aria-label="Parler à Yako"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button id="send" class="sn" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="vst" id="vst" hidden></div><small>Yako peut se tromper : vérifiez les informations importantes.</small></div></div>
+</div>
+<div id="p-res" class="pane" hidden><div class="wrap">
+<h2>Réservations</h2><p class="sb">Ajoutez et suivez toutes vos réservations. Touchez le statut pour le faire avancer.</p>
+<div class="frm">
+<div><label for="fc">Client</label><input id="fc" placeholder="Nom du client"></div>
+<div><label for="ft">Téléphone</label><input id="ft" type="tel" placeholder="07 00 00 00 00"></div>
+<div><label for="fv">Véhicule / service</label><input id="fv" placeholder="Toyota Corolla"></div>
+<div><label for="fd">Date</label><input id="fd" type="date"></div>
+<div><label for="fm">Montant (FCFA)</label><input id="fm" type="number" min="0" placeholder="25000"></div>
+<button class="btn" id="add">Ajouter</button></div>
+<div class="kpi" id="kpi"></div>
+<div class="tbl sc"><table><thead><tr><th>Client</th><th>Téléphone</th><th>Véhicule</th><th>Date</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div>
+<div id="p-cpt" class="pane" hidden><div class="wrap">
+<h2>Comptabilité</h2><p class="sb">Suivez vos recettes, vos dépenses et votre solde en FCFA.</p>
+<div class="kpi" id="ckpi"></div>
+<div class="cbox"><div class="ch" id="chart"></div><div class="lg"><span><i style="background:#34b27b"></i>Recettes</span><span><i style="background:#ff8a1f"></i>Dépenses</span></div></div>
+<div class="frm cf">
+<div><label for="cdt">Date</label><input id="cdt" type="date"></div>
+<div><label for="cty">Type</label><select id="cty"><option value="r">Recette</option><option value="d">Dépense</option></select></div>
+<div><label for="clb">Libellé</label><input id="clb" placeholder="Ex. : Location Toyota Corolla"></div>
+<div><label for="cct">Catégorie</label><select id="cct"><option>Location</option><option>Services</option><option>Ventes</option><option>Salaires</option><option>Loyer</option><option>Carburant</option><option>Entretien</option><option>Fournitures</option><option>Impôts et taxes</option><option>Autre</option></select></div>
+<div><label for="cam">Montant (FCFA)</label><input id="cam" type="number" min="0" placeholder="50000"></div>
+<div><label for="cmd">Paiement</label><select id="cmd"><option>Espèces</option><option>Orange Money</option><option>MTN MoMo</option><option>Wave</option><option>Virement</option></select></div>
+<button class="btn" id="cadd">Ajouter</button></div>
+<div class="tbl sc"><table><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th>Paiement</th><th>Montant</th><th></th></tr></thead><tbody id="crows"></tbody></table></div>
+</div></div>
+<div id="p-adm" class="pane" hidden><div class="wrap" style="max-width:900px">
+<h2>Administration</h2><p class="sb">Générez des codes d’activation : vous choisissez le nombre d’essais et, si vous le souhaitez, le mode vocal.</p>
+<div class="frm af">
+<div><label for="aq">Nombre d’essais (1 à 15)</label><input id="aq" type="number" min="1" max="15" value="10"></div>
+<div><label for="avo">Mode vocal</label><select id="avo"><option value="0">Non</option><option value="1">Oui, inclus</option></select></div>
+<div><label for="an">Destinataire ou note (facultatif)</label><input id="an" placeholder="Ex. : M. Koné, garage"></div>
+<button class="btn" id="agen">Générer le code</button></div>
+<div id="alast"></div>
+<div class="tbl sc"><table><thead><tr><th>Code</th><th>Essais</th><th>Vocal</th><th>Note</th><th>Créé le</th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
+<p class="sb" style="margin-top:14px">Chaque code donne un nombre d’essais, sans limite de durée. Un code ne peut être activé qu’une seule fois par appareil.</p>
+</div></div>
+<div id="p-rem" class="pane" hidden><div class="wrap" style="max-width:760px">
+<h2>Rappels</h2><p class="sb">Les réservations des deux prochains jours apparaissent ici automatiquement.</p>
+<div class="rf"><input id="rt" placeholder="Ex. : Appeler le fournisseur de pièces" aria-label="Nouveau rappel"><input class="d" id="rd" type="date" aria-label="Date du rappel"><button class="btn sm" id="radd">Ajouter</button></div>
+<div id="rl"></div></div></div>
+</div>
+
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><div class="box">
+<h2 id="gt"></h2>
+<p id="gp"></p>
+<div id="gauth"><a class="btn" href="#inscription">Créer un compte</a><a class="btn g" href="#connexion">Se connecter</a>
+<div class="or">ou entrez un code d’activation</div></div>
+<div class="cd"><input id="cin" placeholder="YAKO-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" aria-label="Code d’activation"><button class="btn sm" id="cact">Activer</button></div>
+<div class="err" id="cerr"></div>
+<button class="btn g sm" id="gclose" hidden style="margin-top:12px">Fermer</button>
+</div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function off(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function fd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}
+function fm(n){return Number(n||0).toLocaleString("fr-FR")+" FCFA"}
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ls(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve("p:"+s)}}
+var ST=["En attente","Confirmé","Terminé"],K="yako:v1",MAX=2;
+var SECRET="yako-2026-activation",AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function b32(a){var b="";a.forEach(function(x){b+=x.toString(2).padStart(8,"0")});var o="";for(var i=0;i<b.length;i+=5)o+=AL[parseInt(b.substr(i,5).padEnd(5,"0"),2)];return o}
+function unb32(t){var b="";for(var i=0;i<t.length;i++){var k=AL.indexOf(t[i]);if(k<0)return null;b+=k.toString(2).padStart(5,"0")}var o=[];for(var j=0;j+8<=b.length;j+=8)o.push(parseInt(b.substr(j,8),2));return o}
+function hx(a){return Array.prototype.map.call(a,function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function ckOf(body){var c=(await sha(SECRET+"|"+hx(body))).slice(0,8),o=[];for(var i=0;i<8;i+=2)o.push(parseInt(c.substr(i,2),16));return o}
+async function mkCode(q,u,v,vo){var p=(q<<12)|(u<<11)|(v<<4)|(vo?1:0),id=new Uint8Array(4);crypto.getRandomValues(id);
+var body=[p>>8,p&255].concat(Array.prototype.slice.call(id)),t=b32(body.concat(await ckOf(body)));return "YAKO-"+t.match(/.{4}/g).join("-")}
+async function readCode(raw){var t=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,"");if(t.length===20&&t.indexOf("YAKO")===0)t=t.slice(4);if(t.length!==16)return null;
+var a=unb32(t);if(!a||a.length<10)return null;var body=a.slice(0,6),ck=await ckOf(body);
+for(var i=0;i<4;i++)if(ck[i]!==a[6+i])return null;
+var p=(body[0]<<8)|body[1],q=p>>12,u=(p>>11)&1,v=(p>>4)&127;if(q<1||q>15)return null;return {q:q,u:u,v:v,vo:!!(p&1),id:hx(body.slice(2))}}
+function dur(u,v){return v+" "+(u?(v>1?"jours":"jour"):(v>1?"heures":"heure"))}
+function dt(t){return new Date(t).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+
+var ADMIN={e:"admin@yako.ci",p:"Yako@2026"};
+var AP={prenom:"Administrateur",entreprise:"Yako",domaine:"Administration de la plateforme",poste:"Administrateur"};
+var LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff8a1f"/><path d="M9 10l7 8 7-8M16 18v6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var ORB='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9l8 9 8-9M16 18v7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var D={res:[{c:"Kouassi Aya",t:"07 08 12 34 56",v:"Toyota Corolla",d:off(1),m:35000,s:1},{c:"Traoré Moussa",t:"05 44 90 21 10",v:"Kia Picanto",d:off(2),m:25000,s:0},{c:"Yao Emmanuel",t:"01 02 33 45 67",v:"Hyundai Tucson",d:off(0),m:50000,s:1}],rem:[],
+cpt:[{d:off(-9),ty:"r",l:"Location Toyota Corolla – Koffi",cat:"Location",m:70000,mode:"Orange Money"},{d:off(-7),ty:"d",l:"Carburant",cat:"Carburant",m:25000,mode:"Espèces"},{d:off(-5),ty:"r",l:"Location Kia Picanto – Aminata",cat:"Location",m:45000,mode:"Wave"},{d:off(-4),ty:"d",l:"Vidange et entretien",cat:"Entretien",m:18000,mode:"Espèces"},{d:off(-2),ty:"r",l:"Location Hyundai Tucson – Yao",cat:"Location",m:100000,mode:"MTN MoMo"},{d:off(-1),ty:"d",l:"Salaire chauffeur (acompte)",cat:"Salaires",m:40000,mode:"Espèces"}]};
+try{var raw=lg(K);if(raw){var x=JSON.parse(raw);D.res=x.res||D.res;D.rem=x.rem||[];D.cpt=x.cpt||D.cpt}}catch(e){}
+function save(){ls(K,JSON.stringify(D))}
+var logged=lg("yako:auth")==="1",role=lg("yako:role")||"user",used=+lg("yako:trial")||0,up=null;
+try{up=JSON.parse(lg("yako:profile")||"null")}catch(e){}
+function prof(){return role==="admin"?AP:up}
+var grant=null,usedCodes=[],codes=[],gopen=false,lastCode=null,gmsg="";
+try{grant=JSON.parse(lg("yako:grant")||"null")}catch(e){}
+try{usedCodes=JSON.parse(lg("yako:used")||"[]")}catch(e){}
+try{codes=JSON.parse(lg("yako:codes")||"[]")}catch(e){}
+function saveGrant(){ls("yako:grant",JSON.stringify(grant))}
+function grantActive(){return !!(grant&&grant.qLeft>0&&(!grant.exp||Date.now()<grant.exp))}
+function canAsk(){return used<MAX||grantActive()}
+function consume(){if(used<MAX){used++;ls("yako:trial",String(used));paintTrial();return "b"}if(grantActive()){grant.qLeft--;saveGrant();paintTrial();return "g"}return null}
+function refund(k){if(k==="b"){used--;ls("yako:trial",String(used))}else if(k==="g"&&grant){grant.qLeft++;saveGrant()}paintTrial()}
+function paintTrial(){var g=grantActive();$("left").textContent=Math.max(0,MAX-used)+(g?grant.qLeft:0);
+$("gexp").textContent=g?(grant.exp?"· code actif jusqu’au "+dt(grant.exp):"· code actif"+(grant.voice?" (vocal)":"")):(grant&&grant.exp&&Date.now()>=grant.exp?"· code expiré":"")}
+
+var V={home:$("v-home"),login:$("v-login"),signup:$("v-signup"),app:$("v-app")},cur="chat",hist=[],busy=false,sp=null;
+function paint(){
+$("su").textContent=logged?"Mon espace":"Essayer";$("lo").hidden=!logged;$("adm").hidden=!(logged&&role==="admin");
+$("tabs").hidden=!logged;$("trial").hidden=logged;document.querySelector('.tab[data-t="adm"]').hidden=role!=="admin";paintTrial();
+welcome();gate();paintVoice()}
+function gate(){var blk=!V.app.hidden&&!logged&&!canAsk(),open=blk||(gopen&&!V.app.hidden);
+$("gate").hidden=!open;$("gclose").hidden=blk;$("gauth").hidden=logged;
+$("gt").textContent=blk?"Votre essai est terminé":gmsg==="voice"?"Mode vocal":"Code d’activation";
+$("gp").textContent=blk?"Vous avez utilisé vos essais gratuits. Connectez-vous, créez un compte ou entrez un code d’activation pour continuer avec Yako.":gmsg==="voice"?"Le mode vocal est réservé aux versions payantes. Entrez un code d’activation vocal pour le débloquer.":"Entrez votre code pour obtenir des essais supplémentaires."}
+function route(){
+var h=location.hash.slice(1);
+gopen=false;stopSpeak();for(var k in V)V[k].hidden=true;
+if(h==="connexion"){V.login.hidden=false;scrollTo(0,0)}
+else if(h==="inscription"){V.signup.hidden=false;scrollTo(0,0)}
+else if(h==="espace"){V.app.hidden=false;scrollTo(0,0);tab(cur)}
+else{V.home.hidden=false;var el=h&&$(h);if(el&&h!=="accueil")el.scrollIntoView();else scrollTo(0,0)}
+paint()}
+addEventListener("hashchange",route);
+$("lo").addEventListener("click",function(){logged=false;role="user";ls("yako:auth","0");ls("yako:role","user");hist=[];clearRows();location.hash="accueil";route()});
+
+async function login(){
+var e=$("em").value.trim().toLowerCase(),p=$("pw").value,er=$("lerr");
+if(e.indexOf("@")<1||!p){er.textContent="Entrez une adresse e-mail valide et votre mot de passe.";return}
+if(e===ADMIN.e&&p===ADMIN.p)role="admin";
+else if(up&&up.email&&up.email===e&&up.h===await sha(e+"|"+p))role="user";
+else{er.textContent="Identifiants incorrects. Si vous n’avez pas de compte, créez-en un.";return}
+logged=true;ls("yako:auth","1");ls("yako:role",role);er.textContent="";hist=[];clearRows();location.hash="espace"}
+$("go").addEventListener("click",login);
+[$("em"),$("pw")].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")login()})});
+
+function checks(id){return Array.prototype.map.call($(id).querySelectorAll("input:checked"),function(i){return i.value})}
+$("reg").addEventListener("click",async function(){
+var req=["s_pr","s_nom","s_tel","s_em","s_pw","s_ent","s_dom","s_lieu"],bad=null;
+req.forEach(function(i){var f=$(i),ok=f.value.trim()!==""&&(i!=="s_em"||f.value.indexOf("@")>0)&&(i!=="s_pw"||f.value.length>=6);f.classList.toggle("bad",!ok);if(!ok&&!bad)bad=f});
+if(bad){$("serr").textContent="Merci de compléter les champs obligatoires (*) et de choisir un mot de passe d’au moins 6 caractères.";bad.focus();return}
+var g=function(i){return $(i).value.trim()},em=g("s_em").toLowerCase();
+up={prenom:g("s_pr"),nom:g("s_nom"),telephone:g("s_tel"),email:em,h:await sha(em+"|"+$("s_pw").value),ville:g("s_ville"),entreprise:g("s_ent"),domaine:$("s_dom").value,lieu:g("s_lieu"),poste:$("s_poste").value,equipe:$("s_eff").value,anciennete:g("s_ans"),clientsParSemaine:g("s_cl"),horaires:g("s_hor"),canaux:checks("canaux"),taches:checks("taches"),description:g("s_desc")};
+ls("yako:profile",JSON.stringify(up));role="user";logged=true;ls("yako:auth","1");ls("yako:role","user");$("serr").textContent="";hist=[];clearRows();location.hash="espace"});
+
+function tab(t){if(!logged||(t==="adm"&&role!=="admin"))t="chat";cur=t;
+document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+["chat","res","cpt","rem","adm"].forEach(function(k){$("p-"+k).hidden=k!==t});
+if(t==="res")drawRes();if(t==="rem")drawRem();if(t==="cpt")drawCpt();if(t==="adm")drawAdm();if(t==="chat")setTimeout(function(){$("inp").focus()},30)}
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.t)})});
+
+function drawRes(){
+var rs=D.res.slice().sort(function(a,b){return a.d<b.d?-1:1});
+var conf=0,att=0;D.res.forEach(function(r){if(r.s===1)conf+=+r.m;if(r.s===0)att++});
+$("kpi").innerHTML="<div><b>"+D.res.length+"</b>Réservations</div><div><b>"+att+"</b>En attente</div><div><b>"+fm(conf)+"</b>Confirmé</div>";
+$("rows").innerHTML=rs.length?rs.map(function(r){var i=D.res.indexOf(r);
+return "<tr><td>"+esc(r.c)+"</td><td>"+esc(r.t)+"</td><td>"+esc(r.v)+"</td><td>"+fd(r.d)+"</td><td>"+fm(r.m)+"</td><td><button class='st s"+r.s+"' data-i='"+i+"'>"+ST[r.s]+"</button></td><td><button class='x' data-x='"+i+"' aria-label='Supprimer'>×</button></td></tr>"}).join(""):"<tr><td colspan='7' style='color:var(--muted)'>Aucune réservation pour le moment.</td></tr>"}
+$("rows").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.i){var r=D.res[+b.dataset.i];r.s=(r.s+1)%3}else if(b.dataset.x){D.res.splice(+b.dataset.x,1)}
+save();drawRes()});
+$("add").addEventListener("click",function(){
+var c=$("fc").value.trim(),d=$("fd").value;if(!c||!d){(c?$("fd"):$("fc")).focus();return}
+D.res.push({c:c,t:$("ft").value.trim(),v:$("fv").value.trim(),d:d,m:+$("fm").value||0,s:0});
+["fc","ft","fv","fd","fm"].forEach(function(i){$(i).value=""});save();drawRes()});
+
+function mk(n){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function ml(k){var p=k.split("-");return new Date(+p[0],p[1]-1,1).toLocaleDateString("fr-FR",{month:"short"})}
+function cm(){var m={};D.cpt.forEach(function(e){var k=e.d.slice(0,7);m[k]=m[k]||{r:0,d:0};m[k][e.ty]+=+e.m});return m}
+function due(){var t=0;D.res.forEach(function(r){if(r.s===1)t+=+r.m});return t}
+function drawCpt(){
+var m=cm(),c=m[mk(0)]||{r:0,d:0},bal=c.r-c.d;
+$("ckpi").innerHTML="<div><b style='color:var(--gd)'>"+fm(c.r)+"</b>Recettes du mois</div><div><b style='color:var(--od)'>"+fm(c.d)+"</b>Dépenses du mois</div><div><b>"+fm(bal)+"</b>Solde du mois</div><div><b>"+fm(due())+"</b>À encaisser (réservations confirmées)</div>";
+var ks=[5,4,3,2,1,0].map(mk),mx=1;ks.forEach(function(k){var v=m[k]||{r:0,d:0};mx=Math.max(mx,v.r,v.d)});
+$("chart").innerHTML=ks.map(function(k){var v=m[k]||{r:0,d:0};return "<div class='cm'><div class='bars'><i style='height:"+Math.round(v.r/mx*100)+"%;background:#34b27b' title='Recettes'></i><i style='height:"+Math.round(v.d/mx*100)+"%;background:#ff8a1f' title='Dépenses'></i></div><small>"+ml(k)+"</small></div>"}).join("");
+var es=D.cpt.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,100);
+$("crows").innerHTML=es.length?es.map(function(e){var i=D.cpt.indexOf(e);return "<tr><td>"+fd(e.d)+"</td><td>"+esc(e.l)+"</td><td>"+esc(e.cat)+"</td><td>"+esc(e.mode)+"</td><td class='"+(e.ty==="r"?"pos":"neg")+"'>"+(e.ty==="r"?"+ ":"− ")+fm(e.m)+"</td><td><button class='x' data-c='"+i+"' aria-label='Supprimer'>×</button></td></tr>"}).join(""):"<tr><td colspan='6' style='color:var(--muted)'>Aucune écriture pour le moment.</td></tr>"}
+$("crows").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;D.cpt.splice(+b.dataset.c,1);save();drawCpt()});
+$("cadd").addEventListener("click",function(){
+var l=$("clb").value.trim(),a=+$("cam").value;if(!l||!(a>0)){(l?$("cam"):$("clb")).focus();return}
+D.cpt.push({d:$("cdt").value||off(0),ty:$("cty").value,l:l,cat:$("cct").value,m:a,mode:$("cmd").value});
+$("clb").value="";$("cam").value="";$("cdt").value="";save();drawCpt()});
+
+function drawRem(){
+var t0=off(0),t2=off(2),items=[];
+D.res.forEach(function(r){if(r.s<2&&r.d>=t0&&r.d<=t2)items.push({d:r.d,tx:(r.d===t0?"Aujourd’hui":r.d===off(1)?"Demain":"Dans 2 jours")+" : "+r.c+(r.v?" · "+r.v:""),auto:1})});
+D.rem.forEach(function(r,i){items.push({d:r.d||"9999",tx:r.t,i:i})});
+items.sort(function(a,b){return a.d<b.d?-1:1});
+$("rl").innerHTML=items.length?items.map(function(x){return "<div class='rem'><div>"+esc(x.tx)+"<small>"+(x.d!=="9999"?fd(x.d):"Sans date")+(x.auto?" · automatique":"")+"</small></div>"+(x.auto?"":"<button class='x' data-r='"+x.i+"' aria-label='Supprimer'>×</button>")+"</div>"}).join(""):"<p style='color:var(--muted)'>Aucun rappel pour le moment.</p>"}
+$("rl").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(!b)return;D.rem.splice(+b.dataset.r,1);save();drawRem()});
+$("radd").addEventListener("click",function(){var t=$("rt").value.trim();if(!t){$("rt").focus();return}
+D.rem.push({t:t,d:$("rd").value});$("rt").value="";$("rd").value="";save();drawRem()});
+
+function sugs(){return logged?[
+["📅","Mes réservations","Qui arrive aujourd’hui et demain ?","Quelles sont mes réservations d’aujourd’hui et de demain ?"],
+["📊","Bilan du mois","Recettes, dépenses et solde","Fais-moi le bilan comptable de ce mois avec mes recettes, mes dépenses et mon solde."],
+["✉️","Écrire à un client","Message prêt à envoyer","Rédige un message poli de confirmation de réservation pour un client."],
+["🧾","Faire un devis","Clair et professionnel","Aide-moi à préparer un devis pour un client."],
+["⏰","Mes priorités","Rappels de la semaine","Quels sont mes rappels et mes priorités pour cette semaine ?"],
+["💡","Une idée","Développer mon activité","Donne-moi 5 idées concrètes pour développer mon activité."]]:[
+["💡","Une idée","Développer une activité","Donne-moi 5 idées concrètes pour développer mon activité."],
+["✉️","Écrire à un client","Message prêt à envoyer","Rédige un message poli de confirmation de réservation pour un client."],
+["🧾","Faire un devis","Clair et professionnel","Aide-moi à préparer un devis pour un client."],
+["📚","Expliquer un sujet","Simple et clair","Explique-moi simplement comment l’intelligence artificielle peut aider une petite entreprise."]]}
+function welcome(){var w=$("welcome");if(hist.length){w.hidden=true;return}w.hidden=false;
+var p=prof(),h='<div class="orb">'+ORB+'</div><h2>'+(logged?"Bonjour"+(p&&p.prenom?" "+esc(p.prenom):"")+" 👋":"Bonjour, je suis Yako")+'</h2><p>'+(logged?"Que puis-je faire pour vous aujourd’hui ?":"Posez-moi jusqu’à "+MAX+" questions pour m’essayer.")+'</p>';
+if(logged){var c=cm()[mk(0)]||{r:0,d:0},td=D.res.filter(function(r){return r.d===off(0)&&r.s<2}).length;
+h+='<div class="stt"><div><b>'+td+'</b>Réservation(s) aujourd’hui</div><div><b>'+fm(due())+'</b>À encaisser</div><div><b>'+fm(c.r-c.d)+'</b>Solde du mois</div></div>'}
+h+='<div class="sg">'+sugs().map(function(x,i){return '<button data-p="'+i+'"><span class="ic">'+x[0]+'</span><b>'+x[1]+'</b><span class="d">'+x[2]+'</span></button>'}).join("")+'</div>';
+w.innerHTML=h}
+$("welcome").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b)send(sugs()[+b.dataset.p][3])});
+function clearRows(){document.querySelectorAll("#list .row").forEach(function(r){r.remove()})}
+$("newc").addEventListener("click",function(){if(busy)return;hist=[];clearRows();welcome();$("inp").focus()});
+
+function md(t){var o="",ls_=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");
+ls_.forEach(function(l,i){if(/^\s*[-*•]\s+/.test(l))o+="<span class='li'>"+l.replace(/^\s*[-*•]\s+/,"")+"</span>";else{o+=l.replace(/^#+\s*(.*)$/,"<b>$1</b>");if(i<ls_.length-1)o+="\n"}});return o}
+function row(cls){var r=document.createElement("div");r.className="row "+cls;
+if(cls==="a"){var a=document.createElement("div");a.className="av";a.innerHTML=LOGO;r.appendChild(a)}
+var b=document.createElement("div");b.className="bub "+cls;r.appendChild(b);$("list").appendChild(r);$("msgs").scrollTop=$("msgs").scrollHeight;return b}
+function sys(){var p=prof(),c=cm()[mk(0)]||{r:0,d:0};
+return "Tu es Yako, une intelligence artificielle complète et utile, comme un assistant généraliste : tu réponds à toutes les questions, rédiges, traduis, calcules, analyses et expliques. Tu es aussi la secrétaire digitale et l’assistant comptable de professionnels en Côte d’Ivoire : réservations, rendez-vous, rappels, messages aux clients, devis, comptabilité. Réponds toujours en français. RÈGLE ABSOLUE : réponses TRÈS COURTES et précises, 1 à 3 phrases maximum (une seule quand c’est possible), sans introduction, sans formule de politesse, sans répéter la question. Va droit au but. Ne donne des détails, des étapes ou des listes que si l’utilisateur le demande explicitement ; ton chaleureux et professionnel. Aujourd’hui : "+new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" ("+off(0)+"). "+(role==="admin"?"L’utilisateur est l’administrateur de la plateforme Yako. ":"")+(p?"Profil de l’utilisateur (adapte tes réponses à son domaine et appelle-le par son prénom) : "+JSON.stringify(p,function(k,v){return k==="h"?undefined:v})+". ":"")+"Réservations actuelles (statut 0=en attente, 1=confirmé, 2=terminé) : "+JSON.stringify(D.res)+". Rappels : "+JSON.stringify(D.rem)+". Comptabilité du mois : recettes "+c.r+" FCFA, dépenses "+c.d+" FCFA, solde "+(c.r-c.d)+" FCFA. Dernières écritures (ty r=recette, d=dépense) : "+JSON.stringify(D.cpt.slice(-30))+". Tu ne peux pas modifier les tableaux toi-même : si on te demande d’ajouter ou de changer une réservation ou une écriture, indique l’onglet à utiliser. N’invente aucune donnée absente de ces listes."}
+async function send(text,viaVoice){
+text=(text||"").trim();if(!text||busy)return;
+if(!logged&&!canAsk()){gate();return}
+busy=true;$("send").disabled=true;
+var src=null;if(!logged)src=consume();if(logged&&role!=="admin"&&viaVoice&&grant&&grant.voice&&grant.qLeft>0){grant.qLeft--;saveGrant();paintVoice()}stopSpeak();
+var u=row("u");u.textContent=text;hist.push({role:"user",content:text});welcome();$("inp").value="";$("inp").style.height="auto";
+var out=row("a"),ok=false;out.innerHTML="<span class='dots'><i></i><i></i><i></i></span>";
+try{
+if(!sp)sp=claude.use("sample");var sample=await sp;if(!sample)throw {code:"unavailable"};
+var vm=viaVoice||(speakOn&&voiceOk()),m=hist.map(function(h,i){return {role:h.role,content:(i===0?sys()+"\n\nMessage de l’utilisateur : ":"")+h.content+(i===hist.length-1&&vm?"\n\n[Réponse dite à voix haute : une ou deux phrases courtes, sans liste ni symbole.]":"")}});
+var r=await sample(m,{cache:false,onText:function(o){out.innerHTML=md(o.text);$("msgs").scrollTop=$("msgs").scrollHeight}});
+out.innerHTML=md(r.text);hist.push({role:"assistant",content:r.text});ok=true;speak(r.text);
+}catch(e){hist.pop();if(src)refund(src);
+out.textContent=(e&&e.code==="not_granted")?"Accès refusé. Autorisez la page à interroger l’assistant puis réessayez.":(e&&e.code==="rate_limited")?"Trop de messages d’affilée. Patientez un instant.":"L’assistant est indisponible pour le moment. Réessayez."}
+busy=false;$("send").disabled=false;if(ok)gate();else $("inp").focus()}
+$("send").addEventListener("click",function(){send($("inp").value)});
+$("inp").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("inp").value)}});
+$("inp").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,130)+"px"});
+$("hascode").addEventListener("click",function(e){e.preventDefault();gopen=true;gmsg="";$("cerr").textContent="";gate();$("cin").focus()});
+$("gclose").addEventListener("click",function(){gopen=false;gate()});
+async function activate(){var er=$("cerr");er.textContent="";
+var r=await readCode($("cin").value);
+if(!r){er.textContent="Code invalide. Vérifiez-le et réessayez.";return}
+if(usedCodes.indexOf(r.id)>=0){er.textContent="Ce code a déjà été utilisé sur cet appareil.";return}
+usedCodes.push(r.id);ls("yako:used",JSON.stringify(usedCodes));
+grant={qLeft:r.q,voice:r.vo,exp:r.v?Date.now()+r.v*(r.u?86400000:3600000):null};saveGrant();
+$("cin").value="";gopen=false;paint();
+var b=row("a");b.textContent="Code activé : "+r.q+" essai"+(r.q>1?"s":"")+(r.vo?" avec le mode vocal":"")+(r.v?" pendant "+dur(r.u,r.v):"")+". Je vous écoute !"}
+$("cact").addEventListener("click",activate);
+$("cin").addEventListener("keydown",function(e){if(e.key==="Enter")activate()});
+
+function copy(t,b){function done(){var o=b.textContent;b.textContent="Copié ✓";setTimeout(function(){b.textContent=o},1500)}
+function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()}
+try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
+function drawAdm(){var l=lastCode;
+$("alast").innerHTML=l?"<div class='codebig'><small>Nouveau code généré</small><b>"+esc(l.c)+"</b><span>"+l.q+" essai"+(l.q>1?"s":"")+(l.vo?" · mode vocal inclus":"")+(l.n?" · "+esc(l.n):"")+"</span><button class='btn sm' data-copy='"+codes.indexOf(l)+"'>Copier le code</button></div>":"";
+$("arows").innerHTML=codes.length?codes.map(function(c,i){return "<tr><td class='mono'>"+esc(c.c)+"</td><td>"+c.q+(c.v?" · "+dur(c.u,c.v):"")+"</td><td>"+(c.vo?"Oui":"Non")+"</td><td>"+esc(c.n||"–")+"</td><td>"+dt(c.at)+"</td><td style='white-space:nowrap'><button class='st s1' data-copy='"+i+"'>Copier</button> <button class='x' data-del='"+i+"' aria-label='Supprimer'>×</button></td></tr>"}).join(""):"<tr><td colspan='6' style='color:var(--muted)'>Aucun code généré pour le moment.</td></tr>"}
+$("p-adm").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.dataset.copy!==undefined){var c=codes[+b.dataset.copy];if(c)copy(c.c,b)}
+else if(b.dataset.del!==undefined){var d=codes.splice(+b.dataset.del,1)[0];if(d===lastCode)lastCode=null;ls("yako:codes",JSON.stringify(codes));drawAdm()}});
+$("agen").addEventListener("click",async function(){if(role!=="admin")return;
+var q=Math.min(15,Math.max(1,Math.floor(+$("aq").value)||1)),vo=$("avo").value==="1";$("aq").value=q;
+var c=await mkCode(q,0,0,vo);lastCode={c:c,q:q,u:0,v:0,vo:vo,n:$("an").value.trim(),at:Date.now()};codes.unshift(lastCode);
+ls("yako:codes",JSON.stringify(codes));$("an").value="";drawAdm()});
+
+/* ---- Voix ---- */
+var dict=null,rec=null,vListen=false,vfin="",vSend=false,speakOn=true,verr="";
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function voiceOk(){if(logged&&role==="admin")return true;return !!(grant&&grant.voice&&grant.qLeft>0&&(!grant.exp||Date.now()<grant.exp))}
+function vmsg(t){var e=$("vst");e.hidden=!t;e.textContent=t||""}
+function paintVoice(){var ok=voiceOk();$("spk").hidden=!ok;$("mic").classList.toggle("lk",!ok);
+$("mic").setAttribute("aria-label",ok?"Parler à Yako":"Mode vocal (version payante)");$("spk").textContent=speakOn?"🔊 Voix activée":"🔇 Voix coupée"}
+function stopSpeak(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function speak(t){if(!speakOn||!voiceOk()||!window.speechSynthesis)return;
+try{stopSpeak();var u=new SpeechSynthesisUtterance(String(t).replace(/\*\*/g,"").replace(/[#*_•]/g," "));u.lang="fr-FR";
+var vs=speechSynthesis.getVoices().filter(function(v){return /^fr/i.test(v.lang)});if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)}catch(e){}}
+function micUI(on){vListen=on;$("mic").classList.toggle("on",on);if(on)vmsg("Je vous écoute… touchez le micro pour envoyer.")}
+function finishVoice(){micUI(false);var t=$("inp").value.trim(),go=vSend&&t&&!verr;vSend=false;
+if(verr){vmsg(verr);verr=""}else vmsg("");if(go)send(t,true)}
+if(window.claude&&claude.use)claude.use("dictation").then(function(d){if(!d)return;dict=d;
+d.onPartial(function(e){$("inp").value=(vfin+(e.text?" "+e.text:"")).trim()});
+d.onFinal(function(e){vfin+=e.text;$("inp").value=vfin.trim()});
+d.onState(function(e){if(e.state!=="idle"){if(!vListen)micUI(true);return}
+if(!vListen)return;
+if(e.reason==="not_granted"||e.reason==="unavailable"||e.reason==="upstream_error"||e.reason==="rate_limited")verr="Micro indisponible. Écrivez votre message.";
+finishVoice()})}).catch(function(){});
+function startSR(){try{rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=false;
+rec.onresult=function(e){var t="",f="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript;else t+=e.results[i][0].transcript}$("inp").value=(f+" "+t).trim()};
+rec.onerror=function(e){verr=(e.error==="not-allowed"||e.error==="service-not-allowed")?"Micro bloqué par le navigateur.":"Reconnaissance vocale indisponible."};
+rec.onend=function(){finishVoice()};rec.start();micUI(true)}catch(e){micUI(false);vmsg("Le micro n’est pas disponible ici.")}}
+$("mic").addEventListener("click",function(){
+if(!voiceOk()){gopen=true;gmsg="voice";$("cerr").textContent="";gate();return}
+if(busy)return;
+if(vListen){vSend=true;if(dict)dict.stop().catch(function(){});else if(rec)rec.stop();return}
+stopSpeak();vfin="";$("inp").value="";vSend=true;verr="";
+if(dict){dict.start().catch(function(e){micUI(false);vSend=false;vmsg(e&&e.code==="dismissed"?"":e&&e.code==="not_granted"?"Accès au micro refusé.":"Micro indisponible. Écrivez votre message.")})}
+else if(SR)startSR();
+else vmsg("Le mode vocal n’est pas disponible sur cet appareil. Essayez avec Chrome sur ordinateur.")});
+$("spk").addEventListener("click",function(){speakOn=!speakOn;if(!speakOn)stopSpeak();paintVoice()});
+
+route();
+})();
+</script>
+</body>
+</html>
